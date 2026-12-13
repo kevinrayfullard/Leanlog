@@ -37,7 +37,7 @@ const baseFoods=[
 ['Egg, whole, large',72,6.3,.4,4.8,0,'🥚'],['Chicken thigh, cooked, skinless (100g)',209,26,0,10.9,0,'🍗'],['Chicken breast, cooked (100g)',165,31,0,3.6,0,'🍗'],['Beef mince, cooked (100g)',250,26,0,15,0,'🥩'],['Canned tuna in water (100g)',116,26,0,1,0,'🐟'],['Sardines, canned (100g)',208,25,0,11,0,'🐟'],['Chicken liver, cooked (100g)',167,24.5,1.1,6.5,0,'🍲'],['Avocado (100g)',160,2,1.8,14.7,0,'🥑'],['Full-fat plain Greek yoghurt (100g)',97,9,3.9,5,0,'🥣'],['Cheddar cheese (30g)',121,7.5,.4,9.9,0,'🧀'],['Butter (10g)',72,.1,0,8.1,0,'🧈'],['Olive oil (10g)',88,0,0,10,0,'🫒'],['Mayonnaise (15g)',102,.1,.2,11,0,'🥄'],['Tomato (100g)',18,.9,2.7,.2,1.2,'🍅'],['Raspberries (100g)',52,1.2,5.4,.7,6.5,'🍓'],['Cucumber (100g)',15,.7,3.6,.1,.5,'🥒'],['Turnip (100g)',28,.9,6.4,.1,1.8,'🥬'],['Almonds (30g)',174,6.4,6.5,15,3.2,'🥜'],['Bacon, cooked (2 rashers)',86,6,0,7,0,'🥓'],['Boerewors, cooked (100g)',290,17,1,24,0,'🌭'],['Biltong (30g)',96,16,1,2,0,'🥩'],['Droëwors (100g)',350,50,2,14,0,'🥩'],['Lamb chop, cooked (100g)',294,25,0,21,0,'🍖'],['Snoek, cooked (100g)',190,23,0,10,0,'🐟'],['Pap, cooked (100g)',70,1.5,15,0.3,1,'🌽'],['Chakalaka (100g)',75,2,10,3,3,'🥘'],['Whole milk (250ml)',153,8,12,8,0,'🥛']
 ];
 let state=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY))||fresh();if(!Array.isArray(s.entries))s.entries=[];if(!Array.isArray(s.weights))s.weights=[];if(!Array.isArray(s.customFoods))s.customFoods=[];if(!s.goals)s.goals=fresh().goals;if(!s.water)s.water={};return s}catch(e){return fresh()}}
 function fresh(){return {goals:{calories:1800,protein:160,carbs:30,fat:130,weight:80,diet:'Keto / low carb'},entries:[],weights:[],water:{},customFoods:[]}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -224,9 +224,11 @@ window.selectAIFood=function(i){
   const label=pretty(pred.label),v=foodValues(pred.label);
   document.getElementById('aiNutritionForm').innerHTML=`<div class="notice">Estimated nutrition per 100g for ${label}. Change these values if needed. The AI does not know the actual weight of food in the photograph.</div>
   <div class="form"><div class="field"><label>PORTION WEIGHT (GRAMS)</label><input id="aiGrams" type="number" value="150" min="1"></div>
+  <div class="field"><label>MEAL</label><select id="aiMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option selected>Snack</option></select></div>
   <div class="field"><label>CALORIES PER 100G</label><input id="aiCal100" type="number" value="${v[0]}"></div>
   <div class="field"><label>PROTEIN PER 100G</label><input id="aiP100" type="number" step=".1" value="${v[1]}"></div>
-  <div class="field"><label>CARBS PER 100G</label><input id="aiC100" type="number" step=".1" value="${v[2]}"></div>
+  <div class="field"><label>TOTAL CARBS PER 100G</label><input id="aiC100" type="number" step=".1" value="${v[2]}"></div>
+  <div class="field"><label>FIBRE PER 100G</label><input id="aiFib100" type="number" step=".1" value="0"></div>
   <div class="field"><label>FAT PER 100G</label><input id="aiF100" type="number" step=".1" value="${v[3]}"></div></div>
   <div class="rowbtn"><button class="btn" onclick="addAIEntry('${label.replaceAll("'","")}')">Add recognised food to diary</button></div>`;
 };
@@ -234,7 +236,7 @@ window.addAIEntry=function(name){
   const grams=Number(document.getElementById('aiGrams').value)||150;
   if(grams<=0){alert('Enter a portion weight greater than zero.');return}
   const factor=grams/100, val=id=>(Number(document.getElementById(id).value)||0)*factor;
-  state.entries.push({id:crypto.randomUUID(),name,meal:'Meal',qty:grams,unit:'g',date:today(),cal:val('aiCal100'),p:val('aiP100'),c:val('aiC100'),fibre:0,f:val('aiF100'),icon:'📷'});
+  state.entries.push({id:crypto.randomUUID(),name,meal:document.getElementById('aiMeal')?.value||'Snack',qty:grams,unit:'g',date:today(),cal:val('aiCal100'),p:val('aiP100'),c:val('aiC100'),fibre:val('aiFib100'),f:val('aiF100'),icon:'📷'});
   persist();
   const status=document.getElementById('aiStatus');
   if(status)status.textContent=name+' added ('+grams+'g). You can choose another suggestion if it is also present, or finish below.';
