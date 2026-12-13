@@ -157,45 +157,66 @@ function foodValues(label){
 }
 window.runFoodAI = async function(){
   const img=document.getElementById('scanImage'),status=document.getElementById('aiStatus'),btn=document.getElementById('recogniseBtn');
-  if(!img || !img.complete){alert('Please choose a photo first.');return}
-  status.style.display='block';if(location.protocol!=='https:' && location.hostname!=='localhost'){
-    status.style.display='block';
-    status.textContent='Photo selection works, but AI model loading from a downloaded content:// file is not a reliable supported setup. LeanLog must first be opened from a free HTTPS website. The selected photo is fine; this is a browser hosting restriction.';
-    btn.disabled=false;
-    return;
+  if(!img || !img.complete || !img.naturalWidth){alert('Please choose a photo first.');return}
+  status.style.display='block';
+  if(location.protocol!=='https:' && location.hostname!=='localhost'){
+    status.textContent='Photo selection works, but AI model loading requires the secure HTTPS website. Open LeanLog from its GitHub Pages address.';
+    btn.disabled=false;return;
   }
-  status.textContent='Preparing the free food-recognition model… The first download can take a few minutes and uses mobile data.';
   btn.disabled=true;
   try{
     if(!foodClassifier){
       if(!loadingClassifier){
         loadingClassifier=pipeline('image-classification','onnx-community/swin-finetuned-food101-ONNX',{
           dtype:'q4',
-          progress_callback: p => {
-            if(p.status==='progress' && p.total) status.textContent=`Downloading AI model: ${Math.round(p.progress||0)}%`;
-            else if(p.status==='done') status.textContent='Model ready. Analysing your meal…';
+          progress_callback:p=>{
+            if(p.status==='progress'&&p.total)status.textContent='Downloading free AI model: '+Math.round(p.progress||0)+'%. This first download uses mobile data.';
+            else if(p.status==='done')status.textContent='AI model ready. Checking different parts of your meal…';
           }
         });
       }
       foodClassifier=await loadingClassifier;
     }
-    status.textContent='Analysing your photograph…';
     const canvas=document.createElement('canvas');
-    const maxSide=1024, scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
-    canvas.width=Math.round(img.naturalWidth*scale);
-    canvas.height=Math.round(img.naturalHeight*scale);
+    const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    if(!ctx) throw new Error('Could not prepare the photo for AI analysis.');
+    if(!ctx)throw new Error('Could not prepare the photo for AI analysis.');
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    const rawImage=RawImage.fromCanvas(canvas);
-    const result=await foodClassifier(rawImage,{top_k:5});
-    window.lastFoodPredictions=result;
-    const html=result.map((r,i)=>`<button class="fooditem" style="width:100%;text-align:left;background:${i===0?'#edf7ef':'white'};margin-top:7px" onclick="selectAIFood(${i})"><div><b>${pretty(r.label)}</b><small>Model confidence: ${(r.score*100).toFixed(1)}%</small></div><span class="pill">${i===0?'Best match':'Choose'}</span></button>`).join('');
-    document.getElementById('aiResults').innerHTML=`<h3 style="font-size:14px;margin:16px 0 4px">What does the model see?</h3>${html}<div id="aiNutritionForm"></div>`;
-    status.textContent='Recognition complete. Choose the closest match, then confirm the portion size and nutrition estimate.';
+    const candidates=new Map();
+    const rows=3,cols=3,overlap=.12;
+    let completed=0;
+    for(let row=0;row<rows;row++){
+      for(let col=0;col<cols;col++){
+        const cellW=canvas.width/cols,cellH=canvas.height/rows;
+        const sx=Math.max(0,Math.round(col*cellW-cellW*overlap));
+        const sy=Math.max(0,Math.round(row*cellH-cellH*overlap));
+        const ex=Math.min(canvas.width,Math.round((col+1)*cellW+cellW*overlap));
+        const ey=Math.min(canvas.height,Math.round((row+1)*cellH+cellH*overlap));
+        const crop=document.createElement('canvas');
+        crop.width=Math.max(1,ex-sx);crop.height=Math.max(1,ey-sy);
+        const cc=crop.getContext('2d');
+        cc.drawImage(canvas,sx,sy,crop.width,crop.height,0,0,crop.width,crop.height);
+        const preds=await foodClassifier(RawImage.fromCanvas(crop),{top_k:3});
+        completed++;
+        status.textContent='Checking meal areas: '+completed+' of 9…';
+        for(const p of preds){
+          const key=p.label.toLowerCase();
+          const prev=candidates.get(key);
+          if(!prev||p.score>prev.score)candidates.set(key,{...p,region:'Area '+(row*cols+col+1)});
+        }
+      }
+    }
+    const results=[...candidates.values()].sort((x,y)=>y.score-x.score).slice(0,10);
+    window.lastFoodPredictions=results;
+    if(!results.length)throw new Error('The model did not return any food suggestions.');
+    const html=results.map((r,i)=>'<button class="fooditem" style="width:100%;text-align:left;background:'+(i===0?'#edf7ef':'white')+';margin-top:7px" onclick="selectAIFood('+i+')"><div><b>'+esc(pretty(r.label))+'</b><small>Best crop score: '+(r.score*100).toFixed(1)+'% · '+r.region+'</small></div><span class="pill">Add item</span></button>').join('');
+    document.getElementById('aiResults').innerHTML='<h3 style="font-size:14px;margin:16px 0 4px">Food suggestions from nine photo areas</h3><p class="tiny">Review these suggestions carefully. A crop score is not proof that the food is present. The model may repeat, miss or mislabel items.</p>'+html+'<div id="aiNutritionForm"></div>';
+    status.textContent='Scan complete. Choose each food that is actually on your plate. You can add several items separately.';
   }catch(err){
     console.error(err);
-    status.textContent='AI error: '+(err?.message||String(err))+' — check your connection. If you opened this as a downloaded file, the browser may restrict model files; we should run LeanLog from a free HTTPS website. Try Chrome with a stable connection.';
+    status.textContent='AI scan failed: '+(err?.message||String(err))+' Check your internet connection and try again.';
   }finally{btn.disabled=false}
 };
 window.selectAIFood=function(i){
