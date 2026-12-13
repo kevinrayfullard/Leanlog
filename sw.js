@@ -1,4 +1,4 @@
-const CACHE = 'leanlog-shell-v3';
+const CACHE = 'leanlog-shell-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
