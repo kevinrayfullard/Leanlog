@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a16"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>LeanLog — Nutrition Tracker</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17221c;--muted:#718078;--line:#e5ebe6;--green:#236b4c;--mint:#e5f3e9;--orange:#e79b48;--red:#c85a4a;--shadow:0 8px 28px rgba(28,54,39,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1100px;margin:auto;padding:20px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px}.brand b{font-size:19px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px}.date{color:var(--muted);font-size:13px}.hero{background:#14231b;color:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;box-shadow:var(--shadow)}.eyebrow{color:#a9cdb5;text-transform:uppercase;letter-spacing:1.4px;font-size:10px;font-weight:800}.hero h1{font-size:27px;line-height:1.15;margin:8px 0}.hero p{color:#c2d1c7;margin:0 0 18px;font-size:13px}.kcal{font-size:42px;font-weight:800;letter-spacing:-2px}.kcal span{font-size:14px;font-weight:500;color:#b9c9bf;letter-spacing:0}.bar{height:9px;background:#34473b;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#8dd3a5;border-radius:20px;width:0}.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.mini{background:#24372b;border:1px solid #34483b;border-radius:16px;padding:13px}.mini label{font-size:11px;color:#b8c8bd}.mini strong{display:block;font-size:22px;margin:3px 0}.mini small{font-size:10px;color:#a8b9ad}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.card h2{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted)}.macros{display:grid;gap:13px}.macro{display:grid;grid-template-columns:72px 1fr 78px;gap:10px;align-items:center}.macro b{font-size:13px}.macro .bar{background:#edf1ed;height:8px;margin:0}.macro .bar i{background:var(--green)}.macro em{font-style:normal;text-align:right;font-size:12px;color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{padding:14px 8px;border:1px solid var(--line);border-radius:15px;background:#fbfcfb;text-align:center;color:var(--ink)}.action span{display:block;font-size:22px;margin-bottom:4px}.action b{font-size:12px}.mealrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.mealrow:last-child{border:0}.foodicon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:20px}.mealrow .info{flex:1;min-width:0}.mealrow b{display:block;font-size:13px}.mealrow small{color:var(--muted);font-size:11px}.mealrow strong{font-size:13px;white-space:nowrap}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}.tab{background:transparent;color:#7a8980;padding:7px 15px;border-radius:13px;font-size:11px;min-width:66px}.tab span{display:block;font-size:19px;margin-bottom:2px}.tab.active{background:var(--mint);color:var(--green);font-weight:800}.view{display:none}.view.active{display:block}.sectiontitle{margin:20px 0 12px}.sectiontitle h1{font-size:25px;margin:0 0 3px}.sectiontitle p{margin:0;color:var(--muted);font-size:13px}.btn{background:var(--green);color:white;padding:11px 15px;border-radius:12px;font-weight:700;font-size:13px}.btn.light{background:var(--mint);color:var(--green)}.btn.ghost{background:#f3f6f3;color:var(--ink)}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;color:var(--ink);outline:none}.field input:focus{border-color:var(--green)}.foodlist{display:grid;gap:8px}.fooditem{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:13px}.fooditem b{font-size:13px}.fooditem small{display:block;color:var(--muted);font-size:11px}.pill{font-size:10px;background:var(--mint);color:var(--green);padding:4px 8px;border-radius:20px}.muted{color:var(--muted)}.notice{background:#fff6e9;color:#80531f;border:1px solid #f3dfbd;border-radius:13px;padding:12px;font-size:12px;margin:12px 0}.chart{height:180px;display:flex;align-items:end;gap:9px;padding:15px 4px 0;border-bottom:1px solid var(--line)}.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.chart .stick{width:100%;max-width:32px;background:#b9dec4;border-radius:8px 8px 2px 2px;min-height:3px}.chart small{font-size:10px;color:var(--muted)}.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}.waterrow{display:flex;gap:7px;flex-wrap:wrap}.watercup{width:37px;height:44px;border:1px solid #cbded2;border-radius:8px 8px 12px 12px;background:#f2f8f4;color:#317a56;font-size:18px}.watercup.filled{background:#c8e8d3}.modal{display:none;position:fixed;inset:0;background:rgba(10,20,14,.5);z-index:10;align-items:end;justify-content:center;padding:12px}.modal.open{display:flex}.sheet{background:#fff;border-radius:22px 22px 18px 18px;padding:20px;width:min(100%,560px);max-height:88vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheethead h2{margin:0;font-size:18px}.close{background:#f0f3f0;border-radius:50%;width:32px;height:32px;font-size:18px}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tiny{font-size:10px;color:var(--muted);line-height:1.5}.danger{color:var(--red)}@media(max-width:700px){.app{padding:14px 13px 100px}.hero{grid-template-columns:1fr;padding:20px}.hero-right{grid-template-columns:repeat(4,1fr)}.mini{padding:10px 8px}.mini strong{font-size:17px}.grid{grid-template-columns:1fr}.tab{padding:7px 10px;min-width:58px}.sectiontitle h1{font-size:23px}}@media(min-width:701px){.tabs{position:static;background:transparent;border:0;justify-content:flex-start;padding:20px 0 0}.tab{border:1px solid var(--line);background:#fff}.app{padding-bottom:35px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">◒</div><div><b>LeanLog</b><small>YOUR DAILY NUTRITION COMPANION</small></div></div><div class="date" id="today"></div></header>
+
+<main>
+<section class="view active" id="dashboard">
+<div class="hero"><div><div class="eyebrow">TODAY'S INTAKE</div><h1>Small choices.<br>Steady progress.</h1><div class="kcal"><span id="calLeft">1800</span> <span>kcal left</span></div><div class="bar"><i id="calBar"></i></div><p><b id="calEaten">0</b> of <b id="calGoal">1800</b> calories consumed</p></div><div class="hero-right"><div class="mini"><label>PROTEIN</label><strong id="heroProtein">0g</strong><small>of <span id="heroProteinGoal">160g</span></small></div><div class="mini"><label>NET CARBS</label><strong id="heroCarbs">0g</strong><small>of <span id="heroCarbGoal">30g</span></small></div><div class="mini"><label>FAT</label><strong id="heroFat">0g</strong><small>of <span id="heroFatGoal">130g</span></small></div><div class="mini"><label>MEALS</label><strong id="heroMeals">0</strong><small>logged today</small></div></div></div>
+<div class="grid"><div class="card"><div class="cardhead"><h2>Macro balance</h2><span class="sub">Daily targets</span></div><div class="macros" id="macroBars"></div></div><div class="card"><div class="cardhead"><h2>Quick add</h2><span class="sub">Log what you eat</span></div><div class="actions"><button class="action" onclick="openAdd('Breakfast')"><span>🍳</span><b>Breakfast</b></button><button class="action" onclick="openAdd('Lunch')"><span>🥗</span><b>Lunch</b></button><button class="action" onclick="openAdd('Dinner')"><span>🍗</span><b>Dinner</b></button><button class="action" onclick="openScan()"><span>📷</span><b>Food photo</b></button><button class="action" onclick="openBarcode()"><span>▦</span><b>Barcode</b></button><button class="action" onclick="showView('foods')"><span>🔎</span><b>Food search</b></button></div></div></div>
+<div class="grid"><div class="card"><div class="cardhead"><h2>Today's food diary</h2><button class="btn light" onclick="openAdd()">+ Add food</button></div><div id="todayMeals"><div class="empty">Nothing logged yet. Add your first meal.</div></div></div><div class="card"><div class="cardhead"><h2>Water tracker</h2><span class="sub" id="waterCount">0 / 8 glasses</span></div><div class="waterrow" id="waterCups"></div><div class="rowbtn"><button class="btn light" onclick="addWater()">+ Add glass</button><button class="btn ghost" onclick="resetWater()">Reset</button></div></div></div>
+</section>
+
+<section class="view" id="diary"><div class="sectiontitle"><h1>Food diary</h1><p>Your meals, calories and macros in one place.</p></div><div class="card"><div class="cardhead"><input type="date" id="diaryDate" onchange="render()" style="border:1px solid var(--line);padding:8px;border-radius:10px"><button class="btn" onclick="openAdd()">+ Add food</button></div><div id="diarySummary" class="sub"></div><div id="diaryMeals"></div></div></section>
+
+<section class="view" id="foods"><div class="sectiontitle"><h1>Food library</h1><p>Search common foods or look up packaged products.</p></div><div class="card"><div class="field"><label>SEARCH FOOD</label><input id="foodSearch" placeholder="e.g. eggs, chicken thigh, avocado..." oninput="searchFoods()"></div><div class="rowbtn"><button class="btn light" onclick="openAdd()">Create custom food</button><button class="btn ghost" onclick="openBarcode()">Look up barcode</button></div><div id="foodResults" class="foodlist" style="margin-top:14px"></div></div><div class="notice">Nutrition values are estimates. For the best accuracy, weigh portions and use the package label when available.</div></section>
+
+<section class="view" id="progress"><div class="sectiontitle"><h1>Your progress</h1><p>Track weight and see your trends over time.</p></div><div class="grid"><div class="card"><div class="cardhead"><h2>Weight history</h2><span class="sub">kg</span></div><div id="weightChart" class="chart"></div><div id="weightEmpty" class="empty">Add your first weigh-in to start your chart.</div></div><div class="card"><h2 style="margin-bottom:14px">Log weight</h2><div class="form"><div class="field"><label>WEIGHT (KG)</label><input id="weightInput" type="number" step=".1" placeholder="e.g. 105.5"></div><div class="field"><label>DATE</label><input id="weightDate" type="date"></div></div><div class="rowbtn"><button class="btn" onclick="saveWeight()">Save weigh-in</button></div><div class="sub" id="weightStats" style="margin-top:14px"></div></div></div><div class="card" style="margin-top:16px"><div class="cardhead"><h2>Weekly calorie average</h2><span class="sub">Last 7 days</span></div><div id="weekStats" class="sub">Log meals to build your weekly overview.</div></div></section>
+
+<section class="view" id="settings"><div class="sectiontitle"><h1>Settings & goals</h1><p>Set targets that suit your plan.</p></div><div class="card"><h2 style="margin-bottom:14px">Daily nutrition targets</h2><div class="form"><div class="field"><label>CALORIES (KCAL)</label><input id="goalCalories" type="number"></div><div class="field"><label>PROTEIN (G)</label><input id="goalProtein" type="number"></div><div class="field"><label>NET CARBS (G)</label><input id="goalCarbs" type="number"></div><div class="field"><label>FAT (G)</label><input id="goalFat" type="number"></div><div class="field"><label>GOAL WEIGHT (KG)</label><input id="goalWeight" type="number" step=".1"></div><div class="field"><label>DIET STYLE</label><select id="dietStyle"><option>Keto / low carb</option><option>Balanced</option><option>High protein</option><option>Custom</option></select></div></div><div class="rowbtn"><button class="btn" onclick="saveGoals()">Save targets</button><button class="btn ghost" onclick="exportData()">Export my data</button><button class="btn ghost" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><p class="tiny">Your diary is saved on this device in this browser. Export backups regularly. Clearing browser data may erase your records. This first version does not sync between devices or provide a secure online account.</p></div><div class="card" style="margin-top:16px"><h2>About LeanLog</h2><p class="sub">A lightweight nutrition tracker inspired by the useful parts of modern calorie apps: food diary, macro goals, photo-assisted logging, barcode lookup, water and weight tracking. Not affiliated with Calz or its developer.</p><button class="btn ghost danger" onclick="clearAll()">Clear all app data</button></div></section>
+</main>
+<nav class="tabs"><button class="tab active" data-view="dashboard" onclick="showView('dashboard')"><span>⌂</span>Today</button><button class="tab" data-view="diary" onclick="showView('diary')"><span>▤</span>Diary</button><button class="tab" data-view="foods" onclick="showView('foods')"><span>⌕</span>Foods</button><button class="tab" data-view="progress" onclick="showView('progress')"><span>↗</span>Progress</button><button class="tab" data-view="settings" onclick="showView('settings')"><span>⚙</span>Goals</button></nav>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Add food</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='leanlog_v1';
+const baseFoods=[
+['Egg, whole, large',72,6.3,.4,4.8,0,'🥚'],['Chicken thigh, cooked, skinless (100g)',209,26,0,10.9,0,'🍗'],['Chicken breast, cooked (100g)',165,31,0,3.6,0,'🍗'],['Beef mince, cooked (100g)',250,26,0,15,0,'🥩'],['Canned tuna in water (100g)',116,26,0,1,0,'🐟'],['Sardines, canned (100g)',208,25,0,11,0,'🐟'],['Chicken liver, cooked (100g)',167,24.5,1.1,6.5,0,'🍲'],['Avocado (100g)',160,2,1.8,14.7,0,'🥑'],['Full-fat plain Greek yoghurt (100g)',97,9,3.9,5,0,'🥣'],['Cheddar cheese (30g)',121,7.5,.4,9.9,0,'🧀'],['Butter (10g)',72,.1,0,8.1,0,'🧈'],['Olive oil (10g)',88,0,0,10,0,'🫒'],['Mayonnaise (15g)',102,.1,.2,11,0,'🥄'],['Tomato (100g)',18,.9,2.7,.2,1.2,'🍅'],['Raspberries (100g)',52,1.2,5.4,.7,6.5,'🍓'],['Cucumber (100g)',15,.7,3.6,.1,.5,'🥒'],['Turnip (100g)',28,.9,6.4,.1,1.8,'🥬'],['Almonds (30g)',174,6.4,6.5,15,3.2,'🥜'],['Bacon, cooked (2 rashers)',86,6,0,7,0,'🥓'],['Boerewors, cooked (100g)',290,17,1,24,0,'🌭'],['Biltong (30g)',96,16,1,2,'','🥩'],['Whole milk (250ml)',153,8,12,8,0,'🥛']
+];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {goals:{calories:1800,protein:160,carbs:30,fat:130,weight:80,diet:'Keto / low carb'},entries:[],weights:[],water:{},customFoods:[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const today=()=>new Date().toLocaleDateString('en-CA');
+const fmt=n=>Math.round(n*10)/10;
+function totals(date){return state.entries.filter(x=>x.date===date).reduce((a,x)=>{a.cal+=x.cal;a.p+=x.p;a.c+=x.c;a.f+=x.f;a.net+=Math.max(0,x.c-x.fibre);a.count++;return a},{cal:0,p:0,c:0,f:0,net:0,count:0})}
+function render(){
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'});
+let t=totals(today()),g=state.goals;
+document.getElementById('calLeft').textContent=Math.max(0,Math.round(g.calories-t.cal));document.getElementById('calEaten').textContent=Math.round(t.cal);document.getElementById('calGoal').textContent=g.calories;document.getElementById('calBar').style.width=Math.min(100,t.cal/g.calories*100)+'%';
+[['heroProtein',t.p,'heroProteinGoal',g.protein],['heroCarbs',t.net,'heroCarbGoal',g.carbs],['heroFat',t.f,'heroFatGoal',g.fat]].forEach(([a,v,b,goal])=>{document.getElementById(a).textContent=fmt(v)+'g';document.getElementById(b).textContent=goal+'g'});
+document.getElementById('heroMeals').textContent=t.count;
+document.getElementById('macroBars').innerHTML=[['Protein',t.p,g.protein,'g'],['Net carbs',t.net,g.carbs,'g'],['Fat',t.f,g.fat,'g']].map(([n,v,z,u])=>`<div class="macro"><b>${n}</b><div class="bar"><i style="width:${Math.min(100,v/z*100)}%"></i></div><em>${fmt(v)} / ${z}${u}</em></div>`).join('');
+let todays=state.entries.filter(x=>x.date===today());document.getElementById('todayMeals').innerHTML=mealHTML(todays);
+let d=document.getElementById('diaryDate');if(!d.value)d.value=today();let dt=totals(d.value);document.getElementById('diarySummary').textContent=`${Math.round(dt.cal)} kcal · ${fmt(dt.p)}g protein · ${fmt(dt.net)}g net carbs · ${fmt(dt.f)}g fat`;
+document.getElementById('diaryMeals').innerHTML=mealHTML(state.entries.filter(x=>x.date===d.value),true);
+renderWater();renderWeights();renderWeek();
+}
+function mealHTML(items,del=false){if(!items.length)return '<div class="empty">No food logged for this date.</div>';return items.map(x=>`<div class="mealrow"><div class="foodicon">${x.icon||'🍽️'}</div><div class="info"><b>${esc(x.name)}</b><small>${esc(x.meal)} · ${x.qty} ${esc(x.unit||'serving')} · P ${fmt(x.p)}g · C ${fmt(x.c)}g · F ${fmt(x.f)}g</small></div><strong>${Math.round(x.cal)} kcal ${del?`<button class="close" style="width:25px;height:25px;margin-left:5px" onclick="removeEntry('${x.id}')">×</button>`:''}</strong></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='foods')searchFoods()}
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openAdd(meal='Snack',food=null){let f=food||{};openModal('Add food',`<div class="form"><div class="field full"><label>FOOD NAME</label><input id="aName" value="${esc(f.name||'')}" placeholder="e.g. 2 scrambled eggs"></div><div class="field"><label>MEAL</label><select id="aMeal">${['Breakfast','Lunch','Dinner','Snack'].map(x=>`<option ${x===meal?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>QUANTITY / PORTIONS</label><input id="aQty" type="number" step=".1" value="1"></div><div class="field"><label>CALORIES (KCAL)</label><input id="aCal" type="number" step=".1" value="${f.cal??0}"></div><div class="field"><label>PROTEIN (G)</label><input id="aP" type="number" step=".1" value="${f.p??0}"></div><div class="field"><label>TOTAL CARBS (G)</label><input id="aC" type="number" step=".1" value="${f.c??0}"></div><div class="field"><label>FIBRE (G)</label><input id="aFib" type="number" step=".1" value="${f.fibre??0}"></div><div class="field"><label>FAT (G)</label><input id="aF" type="number" step=".1" value="${f.f??0}"></div><div class="field full"><label>DATE</label><input id="aDate" type="date" value="${today()}"></div></div><div class="rowbtn"><button class="btn" onclick="saveEntry()">Add to diary</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div><p class="tiny">Enter nutrition for one portion; quantity multiplies all values. Net carbs are calculated as total carbs minus fibre.</p>`)}
+function saveEntry(){let name=document.getElementById('aName').value.trim();if(!name){alert('Enter a food name.');return}let q=Number(document.getElementById('aQty').value)||1;let n=id=>Number(document.getElementById(id).value)||0;state.entries.push({id:crypto.randomUUID(),name,meal:document.getElementById('aMeal').value,qty:q,unit:'portion',date:document.getElementById('aDate').value||today(),cal:n('aCal')*q,p:n('aP')*q,c:n('aC')*q,fibre:n('aFib')*q,f:n('aF')*q,icon:'🍽️'});closeModal();persist()}
+function removeEntry(id){state.entries=state.entries.filter(x=>x.id!==id);persist()}
+function searchFoods(){let q=(document.getElementById('foodSearch')?.value||'').toLowerCase();let all=[...baseFoods,...state.customFoods];let res=all.filter(f=>f[0].toLowerCase().includes(q)).slice(0,40);let el=document.getElementById('foodResults');if(el)el.innerHTML=res.map((f,i)=>`<div class="fooditem"><div><b>${f[6]} ${esc(f[0])}</b><small>${f[1]} kcal · P ${f[2]}g · C ${f[3]}g · F ${f[4]}g</small></div><button class="btn light" onclick="chooseFood(${all.indexOf(f)})">Add</button></div>`).join('')||'<div class="empty">No matches. Create a custom food or try a broader search.</div>'}
+function chooseFood(i){let f=[...baseFoods,...state.customFoods][i];openAdd('Snack',{name:f[0],cal:f[1],p:f[2],c:f[3],f:f[4],fibre:f[5]===''?0:f[5],icon:f[6]})}
+function openScan(){openModal('AI food recognition',`<p class="sub">Add a meal photo using your camera or select an existing picture from your phone gallery or device files. The AI model runs in your browser. Its first download is roughly 60 MB.</p><div class="rowbtn" style="margin:12px 0"><button class="btn" type="button" onclick="document.getElementById('cameraPhoto').click()">📷 Take a photo</button><button class="btn light" type="button" onclick="document.getElementById('galleryPhoto').click()">🖼 Choose from gallery</button></div><div class="field"><label>OR BROWSE AN IMAGE ON YOUR DEVICE</label><input id="galleryPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"></div><input id="cameraPhoto" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)"><div id="photoPreview"></div><div id="aiStatus" class="notice" style="display:none"></div><div id="aiResults"></div><div class="rowbtn"><button class="btn" id="recogniseBtn" onclick="runFoodAI()" disabled>Recognise food</button></div><p class="tiny">You can select photos already saved in Gallery, Google Photos or Files. This model classifies food types, not exact ingredients or portion weights. Confirm the result and approximate edible weight; nutrition figures are estimates.</p>`)}
+let scanImageUrl=null;
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;if(scanImageUrl)URL.revokeObjectURL(scanImageUrl);scanImageUrl=URL.createObjectURL(f);document.getElementById('aiStatus').style.display='none';document.getElementById('aiResults').innerHTML='';document.getElementById('photoPreview').innerHTML=`<img id="scanImage" src="${scanImageUrl}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;margin-top:10px;background:#f3f5f3"><p class="tiny">Photo ready. Tap Recognise food to run the model.</p>`;document.getElementById('recogniseBtn').disabled=false;document.getElementById('aiResults').innerHTML=''}
+function openBarcode(){openModal('Barcode product lookup',`<p class="sub">Enter the barcode number printed under the product. We'll search the Open Food Facts public database.</p><div class="field"><label>BARCODE</label><input id="barcodeInput" inputmode="numeric" placeholder="e.g. 6001234567890"></div><div class="rowbtn"><button class="btn" onclick="lookupBarcode()">Search product</button></div><div id="barcodeResult"></div><p class="tiny">Barcode lookup requires an internet connection. Product database entries may be incomplete; compare with the package label.</p>`)}
+async function lookupBarcode(){let code=document.getElementById('barcodeInput').value.trim();let out=document.getElementById('barcodeResult');if(!code){out.textContent='Enter a barcode first.';return}out.textContent='Searching…';try{let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');let j=await r.json();if(j.status!==1)throw Error('Product not found');let p=j.product,n=p.nutriments||{};let name=p.product_name||p.product_name_en||'Scanned product';let cal=n['energy-kcal_100g']??(n['energy-kj_100g']?n['energy-kj_100g']/4.184:0);let vals={name,cal,p:n.proteins_100g||0,c:n.carbohydrates_100g||0,f:n.fat_100g||0,fibre:n.fiber_100g||0};out.innerHTML=`<div class="fooditem" style="margin-top:12px"><div><b>${esc(name)}</b><small>Per 100g · ${Math.round(vals.cal)} kcal · P ${fmt(vals.p)}g · C ${fmt(vals.c)}g · F ${fmt(vals.f)}g</small></div><button class="btn" onclick="closeModal();openAdd('Snack',${JSON.stringify(vals).replace(/"/g,'&quot;')})">Add</button></div>`}catch(e){out.textContent='Could not find this barcode. Check the number or enter the product manually.'}}
+function renderWater(){let n=state.water[today()]||0;document.getElementById('waterCount').textContent=n+' / 8 glasses';document.getElementById('waterCups').innerHTML=Array.from({length:8},(_,i)=>`<button class="watercup ${i<n?'filled':''}" onclick="setWater(${i+1})">💧</button>`).join('')}
+function setWater(n){state.water[today()]=n;persist()}function addWater(){state.water[today()]=Math.min(20,(state.water[today()]||0)+1);persist()}function resetWater(){state.water[today()]=0;persist()}
+function saveWeight(){let w=Number(document.getElementById('weightInput').value),d=document.getElementById('weightDate').value||today();if(!w||w<20||w>400){alert('Enter a valid weight in kg.');return}state.weights=state.weights.filter(x=>x.date!==d);state.weights.push({date:d,weight:w});state.weights.sort((a,b)=>a.date.localeCompare(b.date));persist();document.getElementById('weightInput').value=''}
+function renderWeights(){let a=state.weights,chart=document.getElementById('weightChart'),empty=document.getElementById('weightEmpty');if(!a.length){chart.innerHTML='';empty.style.display='block';document.getElementById('weightStats').textContent='';return}empty.style.display='none';let vals=a.slice(-10),min=Math.min(...vals.map(x=>x.weight))-1,max=Math.max(...vals.map(x=>x.weight))+1;chart.innerHTML=vals.map(x=>`<div class="col"><div class="stick" style="height:${Math.max(5,(x.weight-min)/(max-min)*100)}%"></div><small>${new Date(x.date+'T12:00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short'})}</small></div>`).join('');let first=a[0].weight,last=a[a.length-1].weight;document.getElementById('weightStats').textContent=`Latest: ${last} kg · Change since first entry: ${fmt(last-first)} kg · Goal: ${state.goals.weight} kg`}
+function renderWeek(){let arr=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toLocaleDateString('en-CA');arr.push(totals(k).cal)}let logged=arr.filter(x=>x>0);document.getElementById('weekStats').textContent=logged.length?`Average on logged days: ${Math.round(logged.reduce((a,b)=>a+b,0)/logged.length)} kcal · ${logged.length} of 7 days logged.`:'Log meals to build your weekly overview.'}
+function saveGoals(){let num=id=>Number(document.getElementById(id).value);state.goals={calories:num('goalCalories')||1800,protein:num('goalProtein')||160,carbs:num('goalCarbs')||30,fat:num('goalFat')||130,weight:num('goalWeight')||80,diet:document.getElementById('dietStyle').value};persist();alert('Your targets have been saved.')}
+function initSettings(){let g=state.goals;[['goalCalories',g.calories],['goalProtein',g.protein],['goalCarbs',g.carbs],['goalFat',g.fat],['goalWeight',g.weight]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('dietStyle').value=g.diet||'Custom';document.getElementById('weightDate').value=today();document.getElementById('diaryDate').value=today()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leanlog-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.goals||!Array.isArray(d.entries))throw Error();state=d;persist();initSettings();alert('Backup imported.')}catch(err){alert('That backup file is not valid.')}};r.readAsText(f)}
+function clearAll(){if(confirm('This permanently clears all LeanLog data stored in this browser. Continue?')){localStorage.removeItem(KEY);state=fresh();initSettings();persist()}}
+initSettings();render();
+</script>
+
+<script>
+/* Always-available scanner handler. If the AI module cannot initialise,
+   show a useful explanation rather than leaving the button inert. */
+window.runFoodAI = window.runFoodAI || function () {
+  const status = document.getElementById('aiStatus');
+  const btn = document.getElementById('recogniseBtn');
+  if (!status) return;
+  status.style.display = 'block';
+  if (location.protocol === 'content:' || location.protocol === 'file:') {
+    status.textContent = 'AI recognition cannot start from this downloaded content:// file. The camera and gallery work, but the AI model must be loaded from a secure HTTPS website. The button is responding; hosting is the blocker.';
+  } else {
+    status.textContent = 'The AI recognition module has not loaded. Check your internet connection, reload LeanLog, and try again. If this message remains, the model or library failed to initialise; this is not a problem with your photograph.';
+  }
+  if (btn) btn.disabled = false;
+};
+</script>
+<script type="module">
+import { pipeline, env, RawImage } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+env.allowLocalModels = false;
+let foodClassifier = null;
+let loadingClassifier = null;
+
+// Approximate nutrition per 100 g. These are starter estimates, not laboratory values.
+const nutrition = {
+  apple_pie:[265,3,34,13], baby_back_ribs:[292,20,0,23], baklava:[428,6,46,24],
+  beef_carpaccio:[160,25,0,7], beef_tartare:[180,20,1,10], beet_salad:[90,3,10,5],
+  beignets:[400,7,50,20], bibimbap:[130,6,18,4], bread_pudding:[220,6,32,8],
+  breakfast_burrito:[220,11,22,9], bruschetta:[180,5,25,7], caesar_salad:[150,8,8,10],
+  cannoli:[350,7,38,19], caprese_salad:[160,10,5,11], carrot_cake:[350,5,48,16],
+  ceviche:[90,16,4,1], cheese_plate:[350,22,2,28], cheesecake:[321,6,26,22],
+  chicken_curry:[160,14,7,9], chicken_quesadilla:[280,17,22,14], chicken_wings:[290,24,1,21],
+  chocolate_cake:[370,5,52,17], chocolate_mousse:[300,5,25,21], churros:[400,6,48,21],
+  clam_chowder:[110,5,10,6], club_sandwich:[240,15,22,10], crab_cakes:[220,14,13,12],
+  creme_brulee:[250,4,23,16], croque_madame:[280,16,18,15], cup_cakes:[350,5,50,15],
+  deviled_eggs:[220,13,2,18], donuts:[400,6,45,22], dumplings:[220,9,27,8],
+  edamame:[121,12,9,5], eggs_benedict:[210,12,12,12], escargots:[180,16,2,11],
+  falafel:[330,13,32,18], filet_mignon:[220,29,0,11], fish_and_chips:[230,11,22,11],
+  foie_gras:[460,11,4,44], french_fries:[312,3,41,15], french_onion_soup:[70,4,7,3],
+  french_toast:[230,8,28,9], fried_calamari:[175,15,10,8], fried_rice:[165,5,28,4],
+  frozen_yogurt:[160,4,28,4], garlic_bread:[350,9,43,16], gnocchi:[150,4,30,1],
+  greek_salad:[120,4,6,9], grilled_cheese_sandwich:[350,14,28,20], grilled_salmon:[206,22,0,12],
+  guacamole:[150,2,8,13], gyoza:[210,8,24,9], hamburger:[250,17,24,10],
+  hot_and_sour_soup:[45,3,6,1], hot_dog:[290,11,25,17], huevos_rancheros:[150,9,10,8],
+  hummus:[166,8,14,10], ice_cream:[210,4,24,11], lasagna:[160,10,14,7],
+  lobster_bisque:[120,5,8,8], lobster_roll_sandwich:[230,14,22,10], macaroni_and_cheese:[164,7,20,7],
+  macarons:[400,7,52,18], miso_soup:[35,3,4,1], mussels:[170,24,7,4],
+  nachos:[320,8,34,17], omelette:[154,11,1,11], onion_rings:[330,4,38,18],
+  oysters:[68,7,4,2], pad_thai:[160,7,23,5], paella:[160,10,19,5],
+  pancakes:[227,6,28,10], panna_cotta:[250,3,20,18], peking_duck:[337,19,0,28],
+  pho:[80,5,10,2], pizza:[266,11,33,10], pork_chop:[231,25,0,14],
+  poutine:[300,8,30,17], prime_rib:[280,25,0,20], pulled_pork_sandwich:[240,16,22,9],
+  ramen:[100,5,14,3], ravioli:[180,7,25,6], red_velvet_cake:[360,4,53,15],
+  risotto:[160,4,25,5], samosa:[260,6,30,13], sashimi:[130,22,0,4],
+  scallops:[111,21,5,1], seaweed_salad:[70,2,8,4], shrimp_and_grits:[150,9,17,5],
+  spaghetti_bolognese:[150,8,18,5], spaghetti_carbonara:[220,10,23,9], spring_rolls:[200,5,25,9],
+  steak:[250,26,0,16], strawberry_shortcake:[280,4,40,12], sushi:[150,6,30,1],
+  takoyaki:[200,8,24,8], tiramisu:[300,5,32,17], tuna_tartare:[140,20,2,6],
+  waffles:[290,7,38,13]
+};
+const pretty = s => s.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+function foodValues(label){
+  const key=label.toLowerCase().replaceAll(' ','_').replace(/,.*/,'');
+  if(nutrition[key]) return nutrition[key];
+  if(/steak|beef|pork|ribs|chop/.test(key)) return [250,25,0,16];
+  if(/chicken|turkey|duck/.test(key)) return [190,24,2,10];
+  if(/fish|salmon|tuna|shrimp|crab|lobster|seafood/.test(key)) return [160,22,1,7];
+  if(/salad|vegetable|broccoli|asparagus/.test(key)) return [90,4,8,5];
+  if(/cake|pie|cookie|dessert|ice_cream|donut/.test(key)) return [330,5,42,16];
+  return [180,10,15,8];
+}
+window.runFoodAI = async function(){
+  const img=document.getElementById('scanImage'),status=document.getElementById('aiStatus'),btn=document.getElementById('recogniseBtn');
+  if(!img || !img.complete){alert('Please choose a photo first.');return}
+  status.style.display='block';if(location.protocol!=='https:' && location.hostname!=='localhost'){
+    status.style.display='block';
+    status.textContent='Photo selection works, but AI model loading from a downloaded content:// file is not a reliable supported setup. LeanLog must first be opened from a free HTTPS website. The selected photo is fine; this is a browser hosting restriction.';
+    btn.disabled=false;
+    return;
+  }
+  status.textContent='Preparing the free food-recognition model… The first download can take a few minutes and uses mobile data.';
+  btn.disabled=true;
+  try{
+    if(!foodClassifier){
+      if(!loadingClassifier){
+        loadingClassifier=pipeline('image-classification','onnx-community/swin-finetuned-food101-ONNX',{
+          dtype:'q4',
+          progress_callback: p => {
+            if(p.status==='progress' && p.total) status.textContent=`Downloading AI model: ${Math.round(p.progress||0)}%`;
+            else if(p.status==='done') status.textContent='Model ready. Analysing your meal…';
+          }
+        });
+      }
+      foodClassifier=await loadingClassifier;
+    }
+    status.textContent='Analysing your photograph…';
+    const canvas=document.createElement('canvas');
+    const maxSide=1024, scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+    canvas.width=Math.round(img.naturalWidth*scale);
+    canvas.height=Math.round(img.naturalHeight*scale);
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx) throw new Error('Could not prepare the photo for AI analysis.');
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const rawImage=RawImage.fromCanvas(canvas);
+    const result=await foodClassifier(rawImage,{top_k:5});
+    window.lastFoodPredictions=result;
+    const html=result.map((r,i)=>`<button class="fooditem" style="width:100%;text-align:left;background:${i===0?'#edf7ef':'white'};margin-top:7px" onclick="selectAIFood(${i})"><div><b>${pretty(r.label)}</b><small>Model confidence: ${(r.score*100).toFixed(1)}%</small></div><span class="pill">${i===0?'Best match':'Choose'}</span></button>`).join('');
+    document.getElementById('aiResults').innerHTML=`<h3 style="font-size:14px;margin:16px 0 4px">What does the model see?</h3>${html}<div id="aiNutritionForm"></div>`;
+    status.textContent='Recognition complete. Choose the closest match, then confirm the portion size and nutrition estimate.';
+  }catch(err){
+    console.error(err);
+    status.textContent='AI error: '+(err?.message||String(err))+' — check your connection. If you opened this as a downloaded file, the browser may restrict model files; we should run LeanLog from a free HTTPS website. Try Chrome with a stable connection.';
+  }finally{btn.disabled=false}
+};
+window.selectAIFood=function(i){
+  const pred=window.lastFoodPredictions?.[i];if(!pred)return;
+  const label=pretty(pred.label),v=foodValues(pred.label);
+  document.getElementById('aiNutritionForm').innerHTML=`<div class="notice">Estimated nutrition per 100g for ${label}. Change these values if needed. The AI does not know the actual weight of food in the photograph.</div>
+  <div class="form"><div class="field"><label>PORTION WEIGHT (GRAMS)</label><input id="aiGrams" type="number" value="150" min="1"></div>
+  <div class="field"><label>CALORIES PER 100G</label><input id="aiCal100" type="number" value="${v[0]}"></div>
+  <div class="field"><label>PROTEIN PER 100G</label><input id="aiP100" type="number" step=".1" value="${v[1]}"></div>
+  <div class="field"><label>CARBS PER 100G</label><input id="aiC100" type="number" step=".1" value="${v[2]}"></div>
+  <div class="field"><label>FAT PER 100G</label><input id="aiF100" type="number" step=".1" value="${v[3]}"></div></div>
+  <div class="rowbtn"><button class="btn" onclick="addAIEntry('${label.replaceAll("'","")}')">Add recognised food to diary</button></div>`;
+};
+window.addAIEntry=function(name){
+  const grams=Number(document.getElementById('aiGrams').value)||150, factor=grams/100;
+  const val=id=>(Number(document.getElementById(id).value)||0)*factor;
+  state.entries.push({id:crypto.randomUUID(),name,meal:'Meal',qty:grams,unit:'g',date:today(),cal:val('aiCal100'),p:val('aiP100'),c:val('aiC100'),fibre:0,f:val('aiF100'),icon:'📷'});
+  closeModal();persist();
+};
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline cache unavailable:', err)));
+}
+</script>
+</body></html>
